@@ -1,0 +1,154 @@
+@use "../utilities/variables" as *;
+
+.hero {
+    padding: 90px 0;
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+}
+
+.hero-contenido {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-texto {
+    max-width: 680px;
+}
+
+.hero-etiqueta {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: $color-naranja;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px; 
+}
+
+.hero h1 {
+    margin-bottom: 22px;
+    color: $color-blanco;
+    font-size: clamp(2.4rem, 5vw, 4.8rem);
+    line-height: 1.08;
+
+    span {
+        color: $color-naranja;
+    }
+}
+
+.hero-descripcion {
+    margin-bottom: 24px;
+    color: $color-texto-secundario;
+    font-size: 1.08rem;
+    max-width: 620px;
+}
+
+.hero-tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+
+    span {
+        padding: 8px 14px;
+        border: 1px solid $color-borde;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.04);
+        color: $color-texto;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+}
+
+.hero-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: $radio-pequeno;
+    font-weight: 700;
+    transition:
+        transform $transicion,
+        background-color $transicion,
+        color $transicion,
+        border-color $transicion;
+    
+        &:hover {
+            transform: translateY(-2px);
+        }
+}
+
+.boton-principal {
+    background-color: $color-naranja;
+    color: $color-blanco;
+
+    &:hover {
+        background-color: $color-naranja-claro
+    }
+}
+
+.boton-secundario {
+    border: 1px solid $color-borde;
+    color: $color-blanco;
+
+    &:hover {
+        border-color: $color-naranja;
+        color: $color-naranja;
+    }
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.ventana-codigo {
+    width: 100%; 
+    max-width: 520px; 
+    overflow: hidden; 
+    background-color: $color-fondo-secundario; 
+    border: 1px solid $color-borde; 
+    border-radius: $radio-mediano; 
+    box-shadow: $sombra-tarjeta;
+}
+
+.ventana-superior {
+    display: flex;
+    gap: 8px;
+    padding: 16px 18px;
+    border-bottom: 1px solid $color-borde;
+
+    span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: $color-naranja;
+    }
+
+    span:nth-child(2) {
+        opacity: 0.7;
+    }
+
+    span:nth-child(3) {
+        opacity: 0.4;
+    }
+}
+
+.ventana-codigo pre {
+    padding: 28px;
+    overflow-x: auto;
+}
+
+.ventana-codigo code {
+    color: $color-texto;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}

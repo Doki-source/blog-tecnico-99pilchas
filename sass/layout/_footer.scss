@@ -1,0 +1,56 @@
+@use "../utilities/variables" as *;
+
+.footer {
+    padding: 50px 0;
+    background-color: $color-fondo;
+    border-top: 1px solid $color-borde;
+}
+
+.footer-contenido {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 30px;
+}
+
+.footer-logo {
+    margin-bottom: 8px;
+    color: $color-blanco;
+    font-size: 1.4rem;
+    font-weight: 800;
+
+    span {
+        color: $color-naranja;
+    }
+}
+
+.footer-descripcion,
+.footer-autor {
+    color: $color-texto-secundario;
+    font-size: 0.9rem;
+}
+
+.footer-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 22px;
+
+    a {
+        color: $color-texto-secundario;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: color $transicion;
+
+        &:hover {
+            color: $color-naranja;
+        }
+    }
+}
+
+.footer-autor {
+    grid-column: 1 / -1;
+    padding-top: 25px;
+    border-top: 1px solid $color-borde;
+    text-align: center;
+}

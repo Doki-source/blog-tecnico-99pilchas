@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content="Blog técnico sobre la resolución de una inconsistencia del header en el proyecto web 99 PILCHAS."
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <title>Blog técnico | 99 PILCHAS</title>
+  </head>
+
+  <body>
+    <header class="header-principal">
+      <div class="contenedor header-contenido">
+        <a href="#inicio" class="logo">Dev<span>Blog</span></a>
+
+        <nav class="navegacion" aria-label="Navegación principal">
+          <ul>
+            <li>
+              <a href="#analisis">Análisis</a>
+            </li>
+
+            <li>
+              <a href="#aprendizajes">Aprendizajes</a>
+            </li>
+
+            <li>
+              <a href="#evidencias">Evidencias</a>
+            </li>
+          </ul>
+        </nav>
+
+        <a
+          href="https://github.com/Doki-source/99pilchas"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="boton-header"
+        >
+          Ver GitHub
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="contenedor hero-contenido">
+          <div class="hero-texto">
+            <p class="hero-etiqueta">Caso técnico real</p>
+
+            <h1>
+              Cómo resolví la inconsistencia del
+              <span>header en 99 PILCHAS</span>
+            </h1>
+
+            <p class="hero-descripcion">
+              Análisis de un problema de estructura, estilos Sass y diseño
+              responsive dentro de una tienda online desarrollada con HTML y
+              Bootstrap.
+            </p>
+
+            <div
+              class="hero-tecnologias"
+              aria-label="Tecnologías utilizadas"
+            >
+              <span>HTML</span>
+              <span>Sass</span>
+              <span>Bootstrap</span>
+              <span>GitHub</span>
+            </div>
+
+            <div class="hero-botones">
+              <a
+                href="https://github.com/Doki-source/99pilchas"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton boton-principal"
+              >
+                Ver repositorio
+              </a>
+
+              <a
+                href="https://doki-source.github.io/99pilchas/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton boton-secundario"
+              >
+                Ver sitio publicado
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="ventana-codigo">
+              <div class="ventana-superior">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <pre><code>&lt;header class="header-navegacion"&gt;
+  &lt;nav&gt;
+    &lt;a href="#"&gt;Inicio&lt;/a&gt;
+    &lt;a href="#"&gt;Productos&lt;/a&gt;
+    &lt;a href="#"&gt;Contacto&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion-analisis" id="analisis">
+        <div class="contenedor">
+          <div class="encabezado-seccion">
+            <p class="seccion-etiqueta">Análisis técnico</p>
+
+            <h2>El problema y su resolución</h2>
+          </div>
+
+          <div class="grilla-tarjetas">
+            <article class="tarjeta">
+              <h3>Contexto</h3>
+
+              <p>
+                99 PILCHAS es una tienda online desarrollada con HTML, Sass y
+                Bootstrap.
+              </p>
+
+              <p>
+                El sitio está compuesto por una página de inicio y diferentes
+                páginas internas, como Productos, Sobre nosotros, Contacto y
+                Reembolso.
+              </p>
+
+              <p>
+                La página de inicio tenía un diseño propio, mientras que las
+                páginas internas debían compartir el mismo header y
+                comportamiento responsive.
+              </p>
+            </article>
+
+            <article class="tarjeta">
+              <h3>Problema</h3>
+
+              <p>
+                Al navegar por el sitio noté que el header se veía correctamente
+                en Productos, pero no en Sobre nosotros, Contacto y Reembolso.
+              </p>
+
+              <p>
+                La estructura, la posición de los elementos y el comportamiento
+                responsive eran diferentes.
+              </p>
+
+              <p>
+                Esto generaba una falta de consistencia visual entre las
+                distintas secciones.
+              </p>
+            </article>
+
+            <article class="tarjeta tarjeta-ancha">
+              <h3>Causa del problema</h3>
+
+              <p>
+                Algunos estilos estaban asociados a una clase específica de la
+                página de Productos:
+              </p>
+
+              <div class="codigo-destacado">.navegacion-productos</div>
+
+              <p>
+                Las demás páginas no utilizaban esa clase, por lo tanto no
+                recibían los mismos estilos.
+              </p>
+
+              <p>
+                También había estructuras HTML y reglas Sass diferentes para
+                elementos que cumplían la misma función.
+              </p>
+            </article>
+
+            <article class="tarjeta tarjeta-ancha">
+              <h3>Acciones realizadas</h3>
+
+              <ol class="lista-acciones">
+                <li>
+                  Comparé la estructura HTML de las páginas internas.
+                </li>
+
+                <li>
+                  Revisé los nombres de las clases utilizadas en cada header.
+                </li>
+
+                <li>
+                  Detecté que algunos estilos dependían de una clase exclusiva.
+                </li>
+
+                <li>
+                  Unifiqué las clases compartidas del encabezado y la
+                  navegación.
+                </li>
+
+                <li>
+                  Organicé los estilos para reutilizar los mismos selectores.
+                </li>
+
+                <li>
+                  Mantuve un header diferente en la página de inicio.
+                </li>
+
+                <li>
+                  Revisé el comportamiento responsive en distintos tamaños.
+                </li>
+              </ol>
+            </article>
+
+            <article class="tarjeta">
+              <h3>Post-mortem constructivo</h3>
+
+              <p>
+                El problema apareció porque cada página se había desarrollado
+                con estructuras y clases diferentes.
+              </p>
+
+              <p>
+                No fue un error de una persona, sino una falta de planificación
+                en la reutilización de componentes.
+              </p>
+
+              <p>
+                La solución consistió en identificar qué partes debían
+                compartirse y cuáles podían conservar un diseño propio.
+              </p>
+            </article>
+
+            <article class="tarjeta" id="aprendizajes">
+              <h3>Aprendizajes</h3>
+
+              <ul>
+                <li>Usar nombres de clases consistentes.</li>
+                <li>Reutilizar estructuras HTML.</li>
+                <li>Evitar duplicar estilos Sass.</li>
+                <li>
+                  Revisar todas las páginas después de un cambio general.
+                </li>
+                <li>Diseñar pensando en componentes compartidos.</li>
+                <li>
+                  Probar el responsive durante todo el desarrollo.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="seccion-feedback">
+        <div class="contenedor">
+          <article class="tarjeta tarjeta-feedback">
+            <p class="seccion-etiqueta">Comunicación</p>
+
+            <h2>Reflexión sobre Radical Candor</h2>
+
+            <p>
+              Aunque este problema no surgió por una devolución de un docente,
+              el concepto de Radical Candor puede aplicarse durante la revisión
+              del código.
+            </p>
+
+            <p>
+              Una crítica útil debe enfocarse en el problema y no en la persona.
+            </p>
+
+            <blockquote>
+              “El header funciona correctamente en Productos, pero las demás
+              páginas internas no utilizan la misma estructura. Conviene
+              unificar las clases y los estilos para mantener la consistencia
+              visual y responsive.”
+            </blockquote>
+
+            <p>
+              Este tipo de devolución es directa, clara y propone una mejora
+              concreta sin desmotivar a quien realizó el trabajo.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="seccion-evidencias" id="evidencias">
+        <div class="contenedor">
+          <div class="encabezado-seccion">
+            <p class="seccion-etiqueta">Evidencias</p>
+
+            <h2>Código, sitio y control de versiones</h2>
+          </div>
+
+          <div class="grilla-evidencias">
+            <article class="tarjeta">
+              <h3>Repositorio de 99 PILCHAS</h3>
+
+              <p>
+                Código fuente del proyecto original donde surgió el problema.
+              </p>
+
+              <a
+                href="https://github.com/Doki-source/99pilchas"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="enlace-evidencia"
+              >
+                Ver repositorio
+              </a>
+            </article>
+
+            <article class="tarjeta">
+              <h3>Sitio publicado</h3>
+
+              <p>
+                Versión final del proyecto publicada mediante GitHub Pages.
+              </p>
+
+              <a
+                href="https://doki-source.github.io/99pilchas/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="enlace-evidencia"
+              >
+                Ver sitio publicado
+              </a>
+            </article>
+
+            <article class="tarjeta">
+              <h3>Repositorio del blog</h3>
+
+              <p>Repositorio público de esta entrada técnica.</p>
+
+              <a href="#" class="enlace-evidencia">
+                Próximamente
+              </a>
+            </article>
+
+            <article class="tarjeta">
+              <h3>Commits y Pull Requests</h3>
+
+              <p>
+                Evidencia del proceso de desarrollo y control de versiones.
+              </p>
+
+              <a href="#" class="enlace-evidencia">
+                Próximamente
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="contenedor footer-contenido">
+        <div>
+          <p class="footer-logo">Dev<span>Blog</span></p>
+
+          <p class="footer-descripcion">
+            Proyecto final de comunicación y documentación técnica.
+          </p>
+        </div>
+
+        <div class="footer-enlaces">
+          <a href="#inicio">Inicio</a>
+          <a href="#analisis">Análisis</a>
+          <a href="#aprendizajes">Aprendizajes</a>
+          <a href="#evidencias">Evidencias</a>
+        </div>
+
+        <p class="footer-autor">
+          Desarrollado por Santiago Machuca · 2026
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

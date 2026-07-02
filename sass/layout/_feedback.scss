@@ -1,0 +1,38 @@
+@use "../utilities/variables" as *;
+
+.seccion-feedback {
+    padding: 100px 0;
+    background-color: $color-fondo;
+}
+
+.tarjeta-feedback {
+    max-width: 900px;
+    margin: 0 auto;
+
+    h2 {
+        margin-bottom: 24px;
+        color: $color-blanco;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.2;
+    }
+
+    p {
+        color: $color-texto-secundario;
+
+        &:not(:last-child) {
+            margin-bottom: 18px;
+        }
+    }
+
+    blockquote { 
+        margin: 30px 0; 
+        padding: 24px 28px; 
+        background-color: $color-fondo-secundario; 
+        border-left: 4px solid $color-naranja; 
+        border-radius: $radio-pequeno; 
+        color: $color-blanco; 
+        font-size: 1.1rem; 
+        font-style: italic; 
+        line-height: 1.7; 
+    }
+}

@@ -1,0 +1,27 @@
+@use "../utilities/variables" as *;
+
+.seccion-evidencias {
+    padding: 100px 0;
+    background-color: $color-fondo-secundario;
+}
+
+.grilla-evidencias {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.enlace-evidencia {
+    display: inline-block;
+    margin-top: 22px;
+    color: $color-naranja;
+    font-weight: 700;
+    transition:
+        color $transicion,
+        transform $transicion;
+
+    &:hover {
+        color: $color-naranja-claro;
+        transform: translateX(4px);
+    }
+}
